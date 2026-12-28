@@ -1,0 +1,72 @@
+schema = 1
+id = "pitta.bundled.footprint-map"
+name = "离线足迹地图"
+version = "0.2.0"
+category = "view"
+vendor = "Pitta Official"
+summary = "离线省界底图、GPS 足迹点位聚类与拍摄地点探索"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-footprint"
+timeout_ms = 120000
+
+[[extensions]]
+point = "ui.center_view"
+driver = "process"
+priority = 100
+icon = "map"
+title = "足迹地图"
+view_id = "map"
+
+[[extensions]]
+point = "ui.map_layer"
+driver = "geojson_overlay"
+priority = 100
+title = "中国观鸟热点"
+geojson_file = "map_layer.geojson"
+
+[[actions]]
+id = "view.open_map"
+label = "打开足迹地图"
+add_to_group = "CommandPalette"
+priority = 50
+command = "view.open_map"
+
+[[settings_schema]]
+key = "cluster_nearby_points"
+label = "自动聚合邻近拍摄点"
+kind = "toggle"
+default_value = true
+
+[[settings_schema]]
+key = "source_filter"
+label = "默认足迹数据来源"
+kind = "select"
+default_value = "all"
+
+[[settings_schema.options]]
+value = "all"
+label = "全部足迹"
+
+[[settings_schema.options]]
+value = "photos"
+label = "仅照片"
+
+[[settings_schema.options]]
+value = "imported"
+label = "仅导入记录"

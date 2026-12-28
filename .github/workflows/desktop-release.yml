@@ -1,0 +1,387 @@
+name: Desktop Release
+
+on:
+  push:
+    tags:
+      - "desktop-v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Release version override (empty = strip desktop-v tag or read desktop/Cargo.toml)"
+        required: false
+        default: ""
+        type: string
+      rust_toolchain:
+        description: "Rust toolchain channel (stable matches desktop/rust-toolchain.toml; nightly supported)"
+        required: false
+        default: "stable"
+        type: choice
+        options:
+          - stable
+          - nightly
+      macos_arch:
+        description: "macOS target architecture"
+        required: false
+        default: "arm64"
+        type: choice
+        options:
+          - arm64
+          - x64
+          - universal
+      profile:
+        description: "Distribution profile (core = 0 AI models, bird = BirdDet + BirdTrace, full = all AI models)"
+        required: false
+        default: "core"
+        type: choice
+        options:
+          - core
+          - bird
+          - full
+      include_birdtrace:
+        description: "Include pitta.classifier.birdtrace (CC BY-NC 4.0) when profile is bird/full"
+        required: false
+        default: false
+        type: boolean
+      allow_missing_assets:
+        description: "Allow packaging without gitignored ONNX weights / catalog DB (CI dry-run / skeleton release)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  EXIFTOOL_VERSION: "13.59"
+
+concurrency:
+  group: desktop-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build & Package (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux-x64
+            label: "Linux x64 (tar.gz + AppImage)"
+            os: ubuntu-latest
+            rust_targets: "x86_64-unknown-linux-gnu"
+          - platform: windows-x64
+            label: "Windows x64 (zip)"
+            os: windows-latest
+            rust_targets: "x86_64-pc-windows-msvc"
+          - platform: macos
+            label: "macOS (dmg + tar.gz)"
+            os: macos-14
+            rust_targets: "aarch64-apple-darwin"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve build configuration
+        id: cfg
+        shell: bash
+        run: |
+          set -euo pipefail
+          toolchain="${{ inputs.rust_toolchain || 'stable' }}"
+          echo "toolchain=${toolchain}" >> "$GITHUB_OUTPUT"
+
+          ver="${{ inputs.version }}"
+          if [ -z "$ver" ] && [[ "${GITHUB_REF:-}" == refs/tags/desktop-v* ]]; then
+            ver="${GITHUB_REF#refs/tags/desktop-v}"
+          fi
+          if [ -z "$ver" ]; then
+            ver="$(awk '
+              /^\[workspace\.package\]/ { inws = 1; next }
+              /^\[/                     { inws = 0 }
+              inws && $0 ~ /^version[[:space:]]*=/ {
+                sub(/^version[[:space:]]*=[[:space:]]*"/, ""); sub(/".*$/, ""); print; exit
+              }
+            ' desktop/Cargo.toml)"
+          fi
+          echo "version=${ver}" >> "$GITHUB_OUTPUT"
+
+          macos_arch="${{ inputs.macos_arch || 'arm64' }}"
+          echo "macos_arch=${macos_arch}" >> "$GITHUB_OUTPUT"
+
+          targets="${{ matrix.rust_targets }}"
+          if [ "${{ matrix.platform }}" = "macos" ]; then
+            case "$macos_arch" in
+              arm64)     targets="aarch64-apple-darwin" ;;
+              x64)       targets="x86_64-apple-darwin" ;;
+              universal) targets="aarch64-apple-darwin,x86_64-apple-darwin" ;;
+            esac
+          fi
+          echo "targets=${targets}" >> "$GITHUB_OUTPUT"
+
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "profile=${{ inputs.profile || 'core' }}" >> "$GITHUB_OUTPUT"
+            echo "allow_missing=${{ inputs.allow_missing_assets }}" >> "$GITHUB_OUTPUT"
+            echo "include_birdtrace=${{ inputs.include_birdtrace }}" >> "$GITHUB_OUTPUT"
+          else
+            # Tag builds default to core profile (0 AI weights) allowing missing gitignored data/catalog unless staged
+            echo "profile=core" >> "$GITHUB_OUTPUT"
+            echo "allow_missing=true" >> "$GITHUB_OUTPUT"
+            echo "include_birdtrace=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Linux build & AppImage dependencies
+        if: matrix.platform == 'linux-x64'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            libssl-dev \
+            libx11-dev \
+            libxcb1-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libwayland-dev \
+            libvulkan-dev \
+            libfontconfig1-dev \
+            libfreetype6-dev \
+            patchelf \
+            desktop-file-utils \
+            appstream \
+            xvfb \
+            perl \
+            imagemagick \
+            libfuse2 \
+            curl
+
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL \
+            "https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage" \
+            -o "$HOME/.local/bin/appimagetool"
+          chmod +x "$HOME/.local/bin/appimagetool"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: ${{ steps.cfg.outputs.toolchain }}
+          targets: ${{ steps.cfg.outputs.targets }}
+
+      - name: Setup Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/pitta-pack/go.mod
+
+      - name: Export RUSTUP_TOOLCHAIN override when nightly requested
+        if: steps.cfg.outputs.toolchain == 'nightly'
+        shell: bash
+        run: echo "RUSTUP_TOOLCHAIN=nightly" >> "$GITHUB_ENV"
+
+      - name: Cache Cargo registry and target directory
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            desktop -> target
+            external-plugins -> target
+          shared-key: "desktop-${{ matrix.platform }}-${{ steps.cfg.outputs.toolchain }}"
+          cache-on-failure: true
+
+      - name: Run unit test gate (core crates + photo-ui check)
+        shell: bash
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          # Override any local Linux-only rustc-wrapper cleanly across all OSes
+          cargo --config 'build.rustc-wrapper=""' test --locked -p photo-domain -p photo-config -p photo-engine -p photo-plugin -p photo-plugins -p photo-recognize -p photo-inference -p photo-inference-broker
+          cargo --config 'build.rustc-wrapper=""' check --locked -p photo-ui --tests
+
+      - name: Run external-plugins workspace unit tests
+        shell: bash
+        working-directory: external-plugins
+        run: |
+          set -euo pipefail
+          cargo --config 'build.rustc-wrapper=""' test --locked --workspace
+
+      - name: Run photo-ui unit tests on Linux (Xvfb)
+        if: matrix.platform == 'linux-x64'
+        shell: bash
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          XDG_CONFIG_HOME=/tmp/pitta-ci-cfg xvfb-run -a cargo --config 'build.rustc-wrapper=""' test --locked -p photo-ui --lib
+
+      - name: Fetch ExifTool runtime (Linux / macOS)
+        if: matrix.platform == 'linux-x64' || matrix.platform == 'macos'
+        shell: bash
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          subdir="linux"
+          if [ "${{ matrix.platform }}" = "macos" ]; then
+            subdir="macos"
+          fi
+          tmp_tar="$(mktemp)"
+          if curl -fsSL "https://exiftool.org/Image-ExifTool-${EXIFTOOL_VERSION}.tar.gz" -o "$tmp_tar"; then
+            mkdir -p "local-lib/exiftool/${subdir}"
+            tar -xzf "$tmp_tar" -C "local-lib/exiftool/${subdir}" --strip-components=1
+            printf '%s\n' "${EXIFTOOL_VERSION}" > "local-lib/exiftool/VERSION.txt"
+          else
+            echo "::warning::Failed to download ExifTool ${EXIFTOOL_VERSION}; proceeding without bundled ExifTool"
+          fi
+          rm -f "$tmp_tar"
+
+      - name: Fetch ExifTool runtime (Windows)
+        if: matrix.platform == 'windows-x64'
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $ErrorActionPreference = "Stop"
+          $ver = $env:EXIFTOOL_VERSION
+          $tmpZip = Join-Path ([System.IO.Path]::GetTempPath()) "exiftool-$ver.zip"
+          $tmpExtract = Join-Path ([System.IO.Path]::GetTempPath()) "exiftool-$ver-extract"
+          try {
+              Invoke-WebRequest -Uri "https://exiftool.org/exiftool-${ver}_64.zip" -OutFile $tmpZip -UseBasicParsing
+              if (Test-Path $tmpExtract) { Remove-Item -Recurse -Force $tmpExtract }
+              Expand-Archive -Path $tmpZip -DestinationPath $tmpExtract -Force
+              $dest = "local-lib/exiftool/windows"
+              New-Item -ItemType Directory -Force -Path $dest | Out-Null
+              $inner = Get-ChildItem -Path $tmpExtract -Directory | Select-Object -First 1
+              if ($null -ne $inner) {
+                  Copy-Item -Path (Join-Path $inner.FullName "*") -Destination $dest -Recurse -Force
+              } else {
+                  Copy-Item -Path (Join-Path $tmpExtract "*") -Destination $dest -Recurse -Force
+              }
+              $kExe = Join-Path $dest "exiftool(-k).exe"
+              if (Test-Path $kExe) {
+                  Copy-Item -Path $kExe -Destination (Join-Path $dest "exiftool.exe") -Force
+              }
+              Set-Content -Path "local-lib/exiftool/VERSION.txt" -Value $ver -Encoding Ascii
+          } catch {
+              Write-Warning "Failed to download ExifTool ${ver}: $_ ; proceeding without bundled ExifTool"
+          } finally {
+              if (Test-Path $tmpZip) { Remove-Item -Force $tmpZip }
+              if (Test-Path $tmpExtract) { Remove-Item -Recurse -Force $tmpExtract }
+          }
+
+      - name: Run pitta-pack unit tests
+        if: matrix.platform == 'linux-x64'
+        shell: bash
+        working-directory: tools/pitta-pack
+        run: |
+          set -euo pipefail
+          go test -v ./...
+
+      - name: Package Linux (tar.gz + AppImage)
+        if: matrix.platform == 'linux-x64'
+        shell: bash
+        working-directory: desktop
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"
+        run: |
+          set -euo pipefail
+          args=(--format all --profile "${{ steps.cfg.outputs.profile }}" --version "${{ steps.cfg.outputs.version }}")
+          if [ "${{ steps.cfg.outputs.include_birdtrace }}" != "true" ]; then
+            args+=(--no-birdtrace)
+          fi
+          if [ "${{ steps.cfg.outputs.allow_missing }}" = "true" ]; then
+            args+=(--allow-missing-assets)
+          fi
+          scripts/package.sh "${args[@]}"
+
+      - name: Package Windows (zip + SHA256)
+        if: matrix.platform == 'windows-x64'
+        shell: pwsh
+        working-directory: desktop
+        run: |
+          $ErrorActionPreference = "Stop"
+          $params = @{
+              Configuration = "release"
+              Version       = "${{ steps.cfg.outputs.version }}"
+              Profile       = "${{ steps.cfg.outputs.profile }}"
+          }
+          if ("${{ steps.cfg.outputs.include_birdtrace }}" -ne "true") {
+              $params["NoBirdTrace"] = $true
+          }
+          if ("${{ steps.cfg.outputs.allow_missing }}" -eq "true") {
+              $params["AllowMissingAssets"] = $true
+          }
+          & scripts/package-windows.ps1 @params
+
+      - name: Package macOS (.app + dmg + tar.gz + SHA256)
+        if: matrix.platform == 'macos'
+        shell: bash
+        working-directory: desktop
+        run: |
+          set -euo pipefail
+          args=(
+            --arch "${{ steps.cfg.outputs.macos_arch }}"
+            --format all
+            --profile "${{ steps.cfg.outputs.profile }}"
+            --version "${{ steps.cfg.outputs.version }}"
+          )
+          if [ "${{ steps.cfg.outputs.include_birdtrace }}" != "true" ]; then
+            args+=(--no-birdtrace)
+          fi
+          if [ "${{ steps.cfg.outputs.allow_missing }}" = "true" ]; then
+            args+=(--allow-missing-assets)
+          fi
+          scripts/package-macos.sh "${args[@]}"
+
+      - name: Upload platform artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-${{ matrix.platform }}
+          if-no-files-found: error
+          path: |
+            desktop/dist/pitta-*.tar.gz
+            desktop/dist/pitta-*.tar.gz.sha256
+            desktop/dist/pitta-*.AppImage
+            desktop/dist/pitta-*.AppImage.sha256
+            desktop/dist/pitta-*.zip
+            desktop/dist/pitta-*.zip.sha256
+            desktop/dist/pitta-*.dmg
+            desktop/dist/pitta-*.dmg.sha256
+
+  release:
+    name: Verify Checksums & Publish Release
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          merge-multiple: true
+
+      - name: Assemble and verify SHA256SUMS.txt
+        shell: bash
+        working-directory: release-assets
+        run: |
+          set -euo pipefail
+          ls -la
+          cat *.sha256 | tr -d '\r' | sort -k2 > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+
+      - name: Upload combined checksums
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-checksums
+          path: release-assets/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            release-assets/pitta-*.tar.gz
+            release-assets/pitta-*.AppImage
+            release-assets/pitta-*.zip
+            release-assets/pitta-*.dmg
+            release-assets/SHA256SUMS.txt

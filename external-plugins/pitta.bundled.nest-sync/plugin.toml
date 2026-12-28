@@ -1,0 +1,40 @@
+schema = 1
+id = "pitta.bundled.nest-sync"
+name = "Nest 四端个人记录同步"
+version = "0.2.0"
+category = "sync"
+vendor = "Pitta Official"
+summary = "同步观测物种名录、个人新种与精选照片元数据至 Nest 服务端"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "network",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-tools"
+args = ["--mode", "nest-sync"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "sync.provider"
+driver = "process"
+priority = 100
+
+[[actions]]
+id = "sync.push_now"
+label = "立即同步 Nest 记录"
+add_to_group = "CommandPalette"
+priority = 30
+command = "sync.push_now"

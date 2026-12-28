@@ -1,0 +1,95 @@
+schema = 1
+id = "pitta.bundled.ebird-sync"
+name = "eBird 观鸟记录"
+version = "0.2.0"
+category = "sync"
+vendor = "Pitta Official"
+summary = "同步 eBird 个人观鸟清单（MyEBirdData CSV/ZIP 与官方 API 2.0 按清单号秒拉），并与本地照片双向绑定及多鸟同框非破坏物种反写"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.write_metadata",
+    "network",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-ebird"
+timeout_ms = 180000
+
+[[extensions]]
+point = "ui.center_view"
+driver = "process"
+priority = 95
+icon = "feather"
+title = "eBird"
+view_id = "ebird"
+
+[[extensions]]
+point = "sync.provider"
+driver = "process"
+priority = 95
+
+[[extensions]]
+point = "ui.inspector_section"
+driver = "process"
+priority = 95
+slot_id = "ebird_links"
+title = "eBird 记录绑定"
+
+[[actions]]
+id = "view.open_ebird"
+label = "打开 eBird 观鸟记录"
+add_to_group = "CommandPalette"
+shortcut = "Alt+6"
+priority = 44
+command = "view.open_ebird"
+
+[[actions]]
+id = "ebird.sync_now"
+label = "同步 eBird 观鸟记录"
+add_to_group = "CommandPalette"
+priority = 39
+command = "ebird.sync_now"
+
+[[actions]]
+id = "ebird.bind_selected"
+label = "绑定选中照片到 eBird 清单"
+add_to_group = "CommandPalette"
+when = "has_selection"
+priority = 37
+command = "ebird.bind_selected"
+
+[[settings_schema]]
+key = "time_tolerance_minutes"
+label = "照片时间窗容差 (分钟)"
+kind = "slider"
+min = 0.0
+max = 180.0
+step = 5.0
+default_value = 30
+description = "匹配照片拍摄时间与 eBird 清单起止时间窗时允许的相机时钟偏差"
+
+[[settings_schema]]
+key = "auto_writeback_species"
+label = "绑定细记录时自动反写鸟种"
+kind = "toggle"
+default_value = true
+description = "一张照片可能有多只鸟、多条记录可绑定同一张照片；反写按多主体追加而不覆盖已有鸟种"
+
+[[settings_schema]]
+key = "sync_to_atlas"
+label = "同步记录合并至鸟种名录与足迹地图"
+kind = "toggle"
+default_value = true
+description = "将同步得到的 eBird 记录一并计入个人生涯名录、Lifer 新种与离线地图统计"

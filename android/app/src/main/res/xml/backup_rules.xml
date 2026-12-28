@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <!-- 保护中国观鸟记录中心登录态 Token，禁止同步到云端 Auto Backup -->
+    <exclude domain="sharedpref" path="pica_bird_report_auth.xml" />
+</full-backup-content>

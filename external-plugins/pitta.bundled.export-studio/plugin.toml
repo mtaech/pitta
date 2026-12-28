@@ -1,0 +1,91 @@
+schema = 1
+id = "pitta.bundled.export-studio"
+name = "出图工坊"
+version = "0.2.0"
+category = "studio"
+vendor = "Pitta Official"
+summary = "EXIF 边框水印、物种名片与多图拼图卡排版导出"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "fs.export",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-studio"
+timeout_ms = 330000
+
+[[extensions]]
+point = "studio.template"
+driver = "declarative_json"
+priority = 100
+template_id = "classic_bottom"
+title = "经典底栏"
+description = "纯白底栏，左物种右参数"
+border_px = 24
+show_exif = true
+show_species = true
+template_file = "templates/classic_bottom.json"
+
+[[extensions]]
+point = "studio.template"
+driver = "declarative_json"
+priority = 99
+template_id = "minimal_polaroid"
+title = "极简拍立得"
+description = "暖白画框，居中留白"
+border_px = 40
+show_exif = true
+show_species = true
+template_file = "templates/minimal_polaroid.json"
+
+[[extensions]]
+point = "studio.template"
+driver = "declarative_json"
+priority = 98
+template_id = "darkroom_gallery"
+title = "暗房画廊"
+description = "深岩画廊，暗调高对比"
+border_px = 28
+show_exif = true
+show_species = true
+template_file = "templates/darkroom_gallery.json"
+
+[[extensions]]
+point = "studio.template"
+driver = "declarative_json"
+priority = 97
+template_id = "corner_watermark"
+title = "角标水印"
+description = "满幅画面，底角渐变叠加"
+border_px = 0
+show_exif = true
+show_species = true
+template_file = "templates/corner_watermark.json"
+
+[[actions]]
+id = "studio.open"
+label = "出图工坊 (水印与拼图卡)"
+add_to_group = "ImportExportMenu"
+when = "has_selection"
+priority = 70
+command = "studio.open"
+
+[[settings_schema]]
+key = "default_signature"
+label = "默认摄影师署名"
+kind = "text"
+secret = false
+placeholder = "例如 Photo by ..."
+default_value = ""

@@ -1,0 +1,7 @@
+{
+  "name": "Pitta 官方协同插件套件",
+  "id": "com.pitta.ext.official-workers",
+  "version": "1.0.0",
+  "build": 4,
+  "entry": "src/index.tsx"
+}

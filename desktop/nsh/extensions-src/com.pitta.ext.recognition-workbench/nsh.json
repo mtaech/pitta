@@ -1,0 +1,7 @@
+{
+  "name": "AI 识别工作台",
+  "id": "com.pitta.ext.recognition-workbench",
+  "version": "1.0.0",
+  "build": 2,
+  "entry": "src/index.tsx"
+}

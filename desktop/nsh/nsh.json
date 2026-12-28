@@ -1,0 +1,35 @@
+{
+  "name": "Pitta",
+  "id": "com.pitta.desktop",
+  "version": "0.3.6",
+  "build": 1,
+  "icon": "assets/icon.png",
+  "theme": "theme.json",
+  "window": {
+    "title": "Pitta",
+    "defaultSize": {
+      "width": 1366,
+      "height": 760
+    },
+    "minSize": {
+      "width": 1024,
+      "height": 600
+    },
+    "defaultPosition": "center"
+  },
+  "dependencies": {
+    "pitta-native": {
+      "path": "ext/pitta-native"
+    },
+    "nsh-longbridge": "^0.1.0",
+    "nsh-icon": "^0.2.5",
+    "nsh-icon-lucide": "^0.2.5"
+  },
+  "extensions": {
+    "api": "1.0",
+    "roots": [
+      "u6VUbP3IKv4nh32KNeKIPvx1PynIVF86guMgpjEWfCs=",
+      "IljpCR8NFw6qlUXNEKYGc6Af0610/Ol3JSIFe+9og14="
+    ]
+  }
+}

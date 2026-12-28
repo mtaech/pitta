@@ -1,0 +1,70 @@
+schema = 1
+id = "pitta.bundled.bird-pose-tagger"
+name = "鸟类姿态标签（飞版）"
+version = "0.2.0"
+category = "tagging"
+vendor = "Pitta Official"
+summary = "基于视觉几何与可选语义原型的鸟类飞行姿态（飞版）自动打标"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = ["photo.read"]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "tagger"]
+timeout_ms = 30000
+
+[[extensions]]
+point = "recognize.image_tagger"
+driver = "process"
+priority = 100
+badge_tags = ["pose:in_flight"]
+namespace = "pose"
+requires_domains = ["Aves"]
+
+[[extensions]]
+point = "ui.smart_filter"
+driver = "declarative_json"
+priority = 100
+filter_id = "pose_in_flight"
+keyword = "飞版"
+tag_key = "pose:in_flight"
+title = "飞版 BIF"
+
+[[extensions]]
+point = "ui.canvas_overlay"
+driver = "declarative_ui"
+priority = 100
+namespace = "pose"
+
+[[settings_schema]]
+key = "bif_threshold"
+label = "飞版判定阈值"
+kind = "slider"
+min = 0.35
+max = 0.85
+step = 0.02
+default_value = 0.56
+description = "越高越保守（仅视觉明显展翅与开阔背景才判定为飞版）"
+
+[[settings_schema]]
+key = "show_grid_badge"
+label = "缩略图显示飞版角标"
+kind = "toggle"
+default_value = true
+
+[[settings_schema]]
+key = "emit_perched_tag"
+label = "非飞版同时标注「停栖」"
+kind = "toggle"
+default_value = false
+description = "启用后非飞版鸟类照片会同时写入停栖自动标签"

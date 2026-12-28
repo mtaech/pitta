@@ -1,0 +1,71 @@
+schema = 1
+id = "pitta.bundled.birding-records"
+name = "观鸟记录互通"
+version = "0.2.0"
+category = "interop"
+vendor = "Pitta Official"
+summary = "eBird CSV 与中国观鸟记录中心台账导出及历史观测记录导入"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.write_metadata",
+    "fs.export",
+]
+files = []
+
+[dependencies]
+requires = ["pitta.bundled.birding-atlas"]
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-records"
+args = []
+timeout_ms = 120000
+
+[[extensions]]
+point = "record.exporter"
+driver = "process"
+exporter_id = "records.export_ebird"
+title = "观鸟记录导出 (eBird / 记录中心)"
+priority = 100
+
+[[extensions]]
+point = "record.importer"
+driver = "process"
+importer_id = "records.import_log"
+title = "导入观鸟记录台账"
+priority = 100
+
+[[actions]]
+id = "records.import_log"
+label = "导入观鸟记录台账"
+add_to_group = "HeaderImportMenu"
+priority = 40
+command = "records.import_log"
+
+[[actions]]
+id = "records.export_ebird"
+label = "导出观鸟记录 (eBird / 记录中心)"
+add_to_group = "ImportExportMenu"
+priority = 40
+command = "records.export_ebird"
+
+[[settings_schema]]
+key = "default_export_format"
+label = "默认观鸟台账格式"
+kind = "select"
+default_value = "ebird"
+
+[[settings_schema.options]]
+value = "ebird"
+label = "eBird Record Format CSV"
+
+[[settings_schema.options]]
+value = "birdreport"
+label = "中国观鸟记录中心"

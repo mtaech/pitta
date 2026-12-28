@@ -1,0 +1,59 @@
+# 原生进程版通用检测器：模型经宿主推理服务（photo-inference-broker）在独立进程中运行；
+# 插件进程只负责把 detect 请求转发到 host.inference.vision.detect 并回传结果。
+schema = 1
+id = "pitta.detector.general"
+name = "通用生物主体检测器（YOLOv8s-OIV7）"
+version = "1.0.0"
+category = "recognition"
+vendor = "Pitta Official"
+summary = "YOLOv8s-OIV7 通用生物与主体检测外部可升级插件"
+pitta_version = ">=0.2.0, <2.0.0"
+onnx_opset = 18
+license = "AGPL-3.0"
+commercial_ok = false
+estimated_ram_mb = 120
+targets = ["desktop"]
+permissions = ["photo.read"]
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "detect"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "recognize.detector"
+driver = "process"
+priority = 80
+model_file = "org_det.onnx"
+class_map_file = "class_map.json"
+output_layout = "auto"
+box_coords = "pixel"
+input_size = 640
+provided_classes = ["animal", "bird", "mammal", "reptile", "amphibian", "fish", "insect", "spider", "crustacean", "mollusk", "worm", "plant", "flower", "tree", "fruit", "mushroom"]
+is_bird_specialist = false
+score_threshold = 0.25
+standalone_min_score = 0.25
+nms_iou = 0.45
+non_bio_suppress_ratio = 1.15
+plant_over_bird_suppress_ratio = 1.15
+collapse_plant_hierarchy = true
+collapse_animal_hierarchy = true
+clean_plant_overlap_iou = 0.65
+
+[[settings_schema]]
+key = "score_threshold"
+label = "检测分阈值"
+kind = "slider"
+min = 0.1
+max = 0.8
+step = 0.05
+default_value = 0.25
+
+[[settings_schema]]
+key = "nms_iou"
+label = "同类 NMS IoU 阈值"
+kind = "slider"
+min = 0.2
+max = 0.8
+step = 0.05
+default_value = 0.45

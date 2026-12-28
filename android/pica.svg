@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <clipPath id="squircle">
+      <rect x="0" y="0" width="512" height="512" rx="112" ry="112" />
+    </clipPath>
+    <clipPath id="lens-clip">
+      <circle cx="256" cy="256" r="186" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect x="0" y="0" width="512" height="512" fill="#FFFFFF" />
+    <g transform="translate(256,256) scale(1.06) translate(-256,-256)">
+      <g clip-path="url(#lens-clip)">
+        <path d="M 60,304 L 452,248 L 452,460 L 60,460 Z" fill="#000000" />
+      </g>
+      <circle cx="256" cy="256" r="186" fill="none" stroke="#000000" stroke-width="14" />
+      <path d="M 110,130 L 128,112 L 234,218 C 258,200 282,178 300,154 C 314,134 342,132 356,147 L 396,148 L 360,169 C 365,200 358,242 344,282 Q 269,276 194,296 L 186,286 L 196,268 L 110,130 Z" fill="#000000" />
+      <path d="M 344,282 C 334,326 296,356 254,354 C 218,352 194,328 194,296 Q 269,276 344,282 Z" fill="#FFFFFF" />
+      <path d="M 222,254 L 284,214 L 298,232 L 234,270 Z" fill="#FFFFFF" />
+      <circle cx="332" cy="154" r="8" fill="#FFFFFF" />
+    </g>
+  </g>
+</svg>

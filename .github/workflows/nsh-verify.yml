@@ -1,0 +1,93 @@
+name: NSH Verify
+
+on:
+  push:
+    paths:
+      - "desktop/nsh/**"
+      - "desktop/nsh-kit/**"
+      - "desktop/crates/pitta-*/**"
+      - "desktop/scripts/verify-nsh.sh"
+      - "tools/pitta-pack/**"
+      - ".github/workflows/nsh-verify.yml"
+  pull_request:
+    paths:
+      - "desktop/nsh/**"
+      - "desktop/nsh-kit/**"
+      - "desktop/crates/pitta-*/**"
+      - "desktop/scripts/verify-nsh.sh"
+      - "tools/pitta-pack/**"
+      - ".github/workflows/nsh-verify.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  verify:
+    name: Verify nsh app, design kit and framework-agnostic crates
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            clang \
+            libclang-dev \
+            libgtk-4-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libwayland-dev \
+            libx11-xcb-dev \
+            libxcb1-dev \
+            libfontconfig-dev \
+            libfreetype-dev \
+            libvulkan-dev
+
+      - name: Install nsh
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Setup Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/pitta-pack/go.mod
+
+      - name: Cache Cargo registry and target directory
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            desktop -> target
+            desktop/nsh/ext/pitta-native -> target
+          cache-on-failure: true
+
+      - name: Run verification
+        shell: bash
+        working-directory: desktop
+        run: bash scripts/verify-nsh.sh
+
+      - name: Run pitta-native tests
+        shell: bash
+        working-directory: desktop/nsh
+        run: cargo test --manifest-path ext/pitta-native/Cargo.toml
+
+      - name: Vet and test pitta-pack
+        shell: bash
+        working-directory: tools/pitta-pack
+        run: go vet ./... && go test ./...

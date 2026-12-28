@@ -1,0 +1,95 @@
+schema = 1
+id = "pitta.bundled.birdreport-sync"
+name = "观鸟记录中心"
+version = "0.2.0"
+category = "sync"
+vendor = "Pitta Official"
+summary = "同步中国观鸟记录中心（birdreport.cn）个人观鸟报告与记录，并与本地照片双向绑定及多鸟同框非破坏物种反写"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.write_metadata",
+    "network",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-birdreport"
+timeout_ms = 180000
+
+[[extensions]]
+point = "ui.center_view"
+driver = "process"
+priority = 100
+icon = "spreadsheet"
+title = "观鸟记录中心"
+view_id = "birdreport"
+
+[[extensions]]
+point = "sync.provider"
+driver = "process"
+priority = 100
+
+[[extensions]]
+point = "ui.inspector_section"
+driver = "process"
+priority = 100
+slot_id = "birdreport_links"
+title = "观鸟记录中心绑定"
+
+[[actions]]
+id = "view.open_birdreport"
+label = "打开观鸟记录中心"
+add_to_group = "CommandPalette"
+shortcut = "Alt+5"
+priority = 45
+command = "view.open_birdreport"
+
+[[actions]]
+id = "birdreport.sync_now"
+label = "同步观鸟记录中心"
+add_to_group = "CommandPalette"
+priority = 40
+command = "birdreport.sync_now"
+
+[[actions]]
+id = "birdreport.bind_selected"
+label = "绑定选中照片到观鸟记录"
+add_to_group = "CommandPalette"
+when = "has_selection"
+priority = 38
+command = "birdreport.bind_selected"
+
+[[settings_schema]]
+key = "time_tolerance_minutes"
+label = "照片时间窗容差 (分钟)"
+kind = "slider"
+min = 0.0
+max = 180.0
+step = 5.0
+default_value = 30
+description = "匹配照片拍摄时间与观鸟报告起止时间窗时允许的相机时钟偏差"
+
+[[settings_schema]]
+key = "auto_writeback_species"
+label = "绑定细记录时自动反写鸟种"
+kind = "toggle"
+default_value = true
+description = "一张照片可能有多只鸟、多条记录可绑定同一张照片；反写按多主体追加而不覆盖已有鸟种"
+
+[[settings_schema]]
+key = "sync_to_atlas"
+label = "同步记录合并至鸟种名录与足迹地图"
+kind = "toggle"
+default_value = true
+description = "将同步得到的观鸟记录一并计入个人生涯名录、Lifer 新种与离线地图统计"

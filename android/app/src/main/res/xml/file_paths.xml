@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <!-- 行程鸟单分享出去前先落到 cacheDir/bird_lists/ -->
+    <cache-path name="bird_lists" path="bird_lists/" />
+    <!-- 记录中心转 eBird CSV / ZIP 导出目录 -->
+    <cache-path name="ebird_exports" path="ebird_exports/" />
+</paths>

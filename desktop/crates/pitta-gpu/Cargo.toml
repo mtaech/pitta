@@ -1,0 +1,16 @@
+[package]
+name = "pitta-gpu"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+nsh-core = "0.11.1"
+nsh-gpu = "0.11.1"
+pitta-imaging = { path = "../pitta-imaging" }
+pitta-model = { path = "../pitta-model" }
+parking_lot.workspace = true
+tracing.workspace = true
+# EncodedImage 解码：image 0.25 已由工作区统一开启 jpeg/png/tiff/webp/bmp/gif 特性。
+image.workspace = true
+# JsonValue 与测试里的 json! 宏（nsh_core::JsonValue 是 serde_json::Value 的别名）。
+serde_json.workspace = true

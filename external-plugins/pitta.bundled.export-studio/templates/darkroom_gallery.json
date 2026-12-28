@@ -1,0 +1,8 @@
+{
+  "id": "darkroom_gallery",
+  "name": "暗房画廊",
+  "description": "深岩画廊，暗调高对比",
+  "borderPx": 28,
+  "showExif": true,
+  "showSpecies": true
+}

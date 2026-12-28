@@ -1,0 +1,58 @@
+schema = 1
+id = "pitta.bundled.archive-ingest"
+name = "存储卡增量导入与模板归档"
+version = "0.2.0"
+category = "interop"
+vendor = "Pitta Official"
+summary = "存储卡去重增量导入与按物种/日期命名模板归档"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "fs.export",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-archive"
+timeout_ms = 330000
+
+[[extensions]]
+point = "ingest.source"
+driver = "process"
+priority = 100
+
+[[extensions]]
+point = "export.archiver"
+driver = "process"
+priority = 100
+
+[[actions]]
+id = "archive.export"
+label = "模板归档导出"
+add_to_group = "ImportExportMenu"
+when = "has_selection"
+priority = 50
+command = "archive.export"
+
+[[settings_schema]]
+key = "skip_duplicates"
+label = "导入时自动跳过已入库照片"
+kind = "toggle"
+default_value = true
+
+[[settings_schema]]
+key = "dest_dir"
+label = "默认归档目标目录"
+kind = "text"
+default_value = ""
+placeholder = "归档输出绝对路径"

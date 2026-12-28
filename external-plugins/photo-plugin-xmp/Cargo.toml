@@ -1,0 +1,19 @@
+[package]
+name = "photo-plugin-xmp"
+version = "0.2.0"
+edition = "2024"
+workspace = "../../desktop"
+
+[dependencies]
+photo-plugin = { path = "../../desktop/crates/photo-plugin" }
+photo-domain = { path = "../../desktop/crates/photo-domain" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[[bin]]
+name = "photo-plugin-xmp"
+path = "src/main.rs"
+
+[lib]
+name = "photo_plugin_xmp"
+path = "src/lib.rs"

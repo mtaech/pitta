@@ -1,0 +1,60 @@
+schema = 1
+id = "pitta.bundled.birding-atlas"
+name = "观鸟名录与新种保护体系"
+version = "0.2.0"
+category = "view"
+vendor = "Pitta Official"
+summary = "鸟种名录视图、个人新种 Lifer 统计与国家重点保护名录叠加标注"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-atlas"
+timeout_ms = 30000
+
+[[extensions]]
+point = "ui.center_view"
+driver = "process"
+priority = 100
+view_id = "species_atlas"
+title = "鸟种名录"
+icon = "atlas"
+
+[[extensions]]
+point = "taxonomy.catalog_provider"
+driver = "sqlite_builtin"
+priority = 100
+
+[[actions]]
+id = "view.open_atlas"
+label = "打开鸟种名录"
+add_to_group = "CommandPalette"
+priority = 50
+command = "view.open_atlas"
+
+[[settings_schema]]
+key = "show_lifer_badge"
+label = "缩略图显示个人新种徽标"
+kind = "toggle"
+default_value = true
+description = "在网格卡片角落标记首次拍到的鸟种"
+
+[[settings_schema]]
+key = "show_protection_badge"
+label = "显示国家重点保护级别徽标"
+kind = "toggle"
+default_value = true
+description = "展示国家一级/二级保护野生动物标注"

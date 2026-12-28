@@ -1,0 +1,43 @@
+# 原生进程版 BioCLIP：插件可执行文件由 bin/photo-plugin-vision 提供（需按平台构建后放入插件 bin/）。
+schema = 1
+id = "pitta.classifier.bioclip25"
+name = "BioCLIP 2.5 全物种识别（进程插件）"
+version = "2026.12.0"
+category = "recognition"
+vendor = "Pitta Official"
+summary = "通过宿主推理服务完成视觉塔与文本向量矩阵的分类与向量提取"
+pitta_version = ">=0.2.0, <2.0.0"
+onnx_opset = 18
+license = "MIT"
+commercial_ok = true
+estimated_ram_mb = 1010
+targets = ["desktop"]
+permissions = ["photo.read"]
+
+[dependencies]
+recommends = ["pitta.detector.general@^1.0"]
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "bioclip"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "recognize.visual_embedder"
+driver = "process"
+priority = 100
+embed_space = "bioclip-2.5-vit-h-14"
+dim = 1024
+model_file = "bioclip25h_visual_int8.onnx"
+
+[[extensions]]
+point = "recognize.taxon_index"
+driver = "process"
+priority = 100
+embed_space = "bioclip-2.5-vit-h-14"
+dim = 1024
+can_verify_coarse = true
+model_file = "bioclip25h_visual_int8.onnx"
+emb_npy = "txt_emb_bioclip-2.5.npy"
+labels_json = "txt_emb_bioclip-2.5.json"
+version_file = "VERSION"

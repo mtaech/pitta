@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pica_window_bg">#FFF3F1EC</color>
+    <color name="pica_window_bg_dark">#FF121413</color>
+    <color name="pica_accent_moss">#FF2F6B4F</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

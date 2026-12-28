@@ -1,0 +1,50 @@
+# 服务端（server/）
+/server/bin/
+/server/.dev-wire
+.env
+.env.*
+!.env.example
+
+# dev.sh 起的服务进程组 pid（scripts/dev.sh stop 用，只对本机有意义）
+/.dev-pids
+
+# 行政区边界多边形不入库（见 data/geo/README.md：上游许可禁止再分发）。
+# 由 scripts/build_geo.py 本地生成，任何人都能复现。
+data/geo/*.json
+dist-package/
+
+# 前端（web/）
+web/node_modules/
+web/dist/
+web/.astro/
+
+# 安卓端（android/）的忽略规则见 android/.gitignore
+
+# 共享模型权重不入库（仅清单与说明入库）
+/models/*
+!/models/manifest.json
+!/models/README.md
+
+# 官方外部插件包内的大权重不入库（仅清单与说明入库）
+/external-plugins/*/*.onnx
+/external-plugins/*/*.onnx.data
+/external-plugins/*/*.pp
+
+# 桌面端（desktop/）的本地软链与构建忽略规则见 desktop/.gitignore
+desktop/models
+# 外部插件 crate 构建产物
+/external-plugins/target/
+/external-plugins/*/target/
+
+# Python 字节码缓存
+__pycache__/
+*.py[cod]
+
+# 本地服务端运行时数据库与密钥
+/server/backend/data/
+/server/backend/.env
+
+# 本地临时工作区与打包缓存（含外部扩展签名私钥）
+/.scratch/
+/desktop/.scratch/
+/desktop/nsh/图片/

@@ -1,0 +1,24 @@
+{
+  "name": "Pitta Kit",
+  "id": "com.pitta.nshkit",
+  "version": "0.1.0",
+  "build": 1,
+  "theme": "theme.json",
+  "appearance": "system",
+  "window": {
+    "title": "Pitta Kit",
+    "defaultSize": {
+      "width": 1280,
+      "height": 720
+    },
+    "minSize": {
+      "width": 1024,
+      "height": 600
+    }
+  },
+  "dependencies": {
+    "nsh-longbridge": "^0.1.0",
+    "nsh-icon": "^0.2.5",
+    "nsh-icon-lucide": "^0.2.5"
+  }
+}

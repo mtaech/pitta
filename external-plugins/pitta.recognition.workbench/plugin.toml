@@ -1,0 +1,256 @@
+schema = 1
+id = "pitta.recognition.workbench"
+name = "AI 识别工作台"
+version = "1.0.0"
+category = "recognition"
+vendor = "Pitta Official"
+summary = "轻量化无权重 AI 识别交互工作台（识别浮层、主体校核、物种卡片、设置页、快速识图与物种修正）"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "MIT"
+commercial_ok = true
+estimated_ram_mb = 24
+targets = ["desktop"]
+permissions = ["photo.read", "photo.write_metadata"]
+
+[process]
+command = "bin/photo-plugin-recognition-workbench"
+timeout_ms = 120000
+
+[[extensions]]
+point = "ui.popover"
+driver = "process"
+slot_id = "recognize_options"
+title = "识别配置"
+width = 328
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.tool_window"
+driver = "process"
+slot_id = "subject_review"
+placement = "right"
+title = "校核"
+icon = "square_check"
+order = 10
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.inspector_section"
+driver = "process"
+slot_id = "recognition_card"
+title = "物种识别"
+order = 10
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.settings_page"
+driver = "process"
+slot_id = "recognition_settings"
+title = "AI 识别"
+icon = "cpu"
+order = 20
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.status_widget"
+driver = "process"
+slot_id = "recognition_status"
+title = "AI 识别"
+icon = "cpu"
+popover_slot = "recognize_options"
+order = 10
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.smart_filter"
+driver = "declarative_json"
+priority = 20
+filter_id = "needs_review"
+title = "待复核"
+icon = "triangle_alert"
+predicate = "recognition_status:needs_review"
+visible_when = "has_extension:recognize.*"
+
+[[extensions]]
+point = "ui.smart_filter"
+driver = "declarative_json"
+priority = 21
+filter_id = "unrecognized"
+title = "未识别"
+icon = "sparkles"
+predicate = "recognition_status:unrecognized"
+visible_when = "has_extension:recognize.*"
+
+[[actions]]
+id = "recognize_main"
+label = "AI 识别"
+icon = "sparkles"
+variant = "primary"
+kind = "split_button"
+popover_slot = "recognize_options"
+add_to_group = "HeaderPrimaryToolbar"
+enable_when = "has_items"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+priority = 1
+command = "recognize_main"
+
+[[actions]]
+id = "import_quick_identify"
+label = "快速识图"
+icon = "scan"
+shortcut = "Ctrl+Shift+Q"
+add_to_group = "HeaderImportMenu"
+visible_when = "has_extension:recognize.*"
+command = "open_quick_identify"
+
+[[actions]]
+id = "grid_recognize"
+label = "AI 识别"
+icon = "sparkles"
+variant = "primary"
+add_to_group = "GridActionBar"
+enable_when = "has_items"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+priority = 1
+command = "grid_recognize"
+
+[[actions]]
+id = "rail_quick_identify"
+label = "快速识图"
+icon = "scan"
+shortcut = "Ctrl+Shift+Q"
+add_to_group = "ActivityRailBottom"
+visible_when = "has_extension:recognize.*"
+command = "open_quick_identify"
+
+[[actions]]
+id = "preview_bbox"
+label = "检测框"
+icon = "scan"
+kind = "toggle"
+shortcut = "V"
+add_to_group = "PreviewBottomHud"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+priority = 10
+command = "preview_bbox"
+
+[[actions]]
+id = "preview_region"
+label = "框选"
+icon = "square_dashed"
+kind = "toggle"
+add_to_group = "PreviewBottomHud"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+priority = 20
+command = "preview_region"
+
+[[actions]]
+id = "preview_review"
+label = "校核"
+icon = "check"
+kind = "toggle"
+shortcut = "Shift+R"
+add_to_group = "PreviewBottomHud"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+priority = 30
+command = "preview_review"
+
+[[actions]]
+id = "preview_find_similar"
+label = "找相似"
+icon = "search"
+kind = "toggle"
+add_to_group = "PreviewBottomHud"
+visible_when = "has_extension:recognize.visual_embedder"
+dynamic_presentation = true
+priority = 40
+command = "preview_find_similar"
+
+[[actions]]
+id = "ctx_recognize"
+label = "识别这一张"
+icon = "sparkles"
+add_to_group = "PhotoContextMenu"
+enable_when = "has_selection"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+command = "ctx_recognize"
+
+[[actions]]
+id = "ctx_correct_species"
+label = "修正物种"
+icon = "book"
+shortcut = "Shift+K"
+add_to_group = "PhotoContextMenu"
+enable_when = "has_selection"
+visible_when = "has_extension:recognize.*"
+command = "open_species_correct"
+
+[[actions]]
+id = "ctx_find_similar"
+label = "找相似画面"
+icon = "search"
+add_to_group = "PhotoContextMenu"
+visible_when = "has_extension:recognize.visual_embedder"
+enable_when = "has_selection"
+command = "preview_find_similar"
+
+[[actions]]
+id = "cmd_recognize"
+label = "AI 物种识别"
+icon = "sparkles"
+shortcut = "B"
+add_to_group = "CommandPalette"
+enable_when = "has_items"
+visible_when = "has_extension:recognize.*"
+command = "grid_recognize"
+
+[[actions]]
+id = "cmd_needs_review"
+label = "快捷视图 待复核主体"
+icon = "triangle_alert"
+add_to_group = "CommandPalette"
+visible_when = "has_extension:recognize.*"
+command = "filter_needs_review"
+
+[[actions]]
+id = "cmd_open_review"
+label = "打开右栏主体校核面板"
+icon = "square_check"
+shortcut = "Alt+R"
+add_to_group = "CommandPalette"
+visible_when = "has_extension:recognize.*"
+command = "open_subject_review"
+
+[[actions]]
+id = "cmd_quick_identify"
+label = "快速识图"
+icon = "scan"
+shortcut = "Ctrl+Shift+Q"
+add_to_group = "CommandPalette"
+visible_when = "has_extension:recognize.*"
+command = "open_quick_identify"
+
+[[actions]]
+id = "cmd_correct_species"
+label = "修正物种"
+icon = "book"
+shortcut = "Shift+K"
+add_to_group = "CommandPalette"
+enable_when = "has_selection"
+visible_when = "has_extension:recognize.*"
+command = "open_species_correct"
+
+[[actions]]
+id = "status_review_queue"
+label = "待复核"
+icon = "triangle_alert"
+add_to_group = "StatusBarRight"
+visible_when = "has_extension:recognize.*"
+dynamic_presentation = true
+command = "filter_needs_review"

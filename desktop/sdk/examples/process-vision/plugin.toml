@@ -1,0 +1,29 @@
+schema = 1
+id = "org.pitta.process-vision"
+name = "进程识别示例（模拟）"
+version = "0.1.0"
+category = "recognition"
+vendor = "Pitta SDK"
+summary = "原生进程插件示例：连接 PITTA_SOCKET，按长度前缀 JSON-RPC 返回模拟的 classify 与 embed 结果"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "MIT"
+commercial_ok = true
+estimated_ram_mb = 16
+targets = ["desktop"]
+permissions = ["photo.read"]
+
+[process]
+command = "plugin.py"
+timeout_ms = 15000
+
+[[extensions]]
+point = "recognize.taxon_index"
+driver = "process"
+priority = 100
+embed_space = "process-vision-sim"
+dim = 8
+
+[[files]]
+path = "plugin.py"
+size_bytes = 7509
+sha256 = "eb087d5d69af66ef8fa9863a3291663c41a86d3d7e26e081c0e47f6f5750273a"

@@ -1,0 +1,49 @@
+schema = 1
+id = "pitta.bundled.duplicates"
+name = "近重复照片检测"
+version = "0.2.0"
+category = "culling"
+vendor = "Pitta Official"
+summary = "基于 dHash 感知哈希的连拍/同景近重复照片聚类与清理助手"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.delete",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-tools"
+args = ["--mode", "duplicates"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "inspection.duplicate_finder"
+driver = "process"
+priority = 100
+
+[[actions]]
+id = "inspection.find_duplicates"
+label = "近重复照片检测"
+add_to_group = "GridCullMenu"
+priority = 70
+command = "inspection.find_duplicates"
+
+[[settings_schema]]
+key = "max_hamming_distance"
+label = "默认汉明距离阈值"
+kind = "slider"
+min = 0.0
+max = 16.0
+step = 1.0
+default_value = 8

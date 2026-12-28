@@ -1,0 +1,18 @@
+{
+  "id": "field-notes-markdown",
+  "name": "野外笔记 Markdown 导出",
+  "fileExtension": "md",
+  "delimiter": "|",
+  "columns": [
+    "date",
+    "common_zh",
+    "latin_name",
+    "count",
+    "protection_level",
+    "note"
+  ],
+  "includeNeedsReview": true,
+  "headerTemplate": "# 野外观察笔记（{folder.name}）\n\n导出日期：{export.date}\n记录物种数：{summary.species_count}\n\n| 日期 | 中文名 | 学名 | 数量 | 保护级别 | 备注 |\n|---|---|---|---:|---|---|\n",
+  "rowTemplate": "| {record.date} | {taxon.common_zh} | *{taxon.latin}* | {record.count} | {taxon.protection_level} | {record.note} |\n",
+  "footerTemplate": "\n由 Pitta Sample Field Notes 插件生成。\n"
+}

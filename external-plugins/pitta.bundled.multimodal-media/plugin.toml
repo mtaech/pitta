@@ -1,0 +1,50 @@
+schema = 1
+id = "pitta.bundled.multimodal-media"
+name = "视频与鸟鸣录音预览"
+version = "0.2.0"
+category = "view"
+vendor = "Pitta Official"
+summary = "视频元数据卡片与底部宽幅声纹频谱预览抽屉"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.write_metadata",
+]
+files = []
+
+[[actions]]
+id = "view.open_audio_spectrogram"
+label = "打开声纹频谱台"
+add_to_group = "CommandPalette"
+priority = 40
+command = "view.open_audio_spectrogram"
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-tools"
+args = ["--mode", "multimodal-media"]
+timeout_ms = 120000
+
+[[extensions]]
+point = "ui.inspector_section"
+driver = "process"
+priority = 100
+slot_id = "media_info"
+title = "媒体信息"
+
+[[extensions]]
+point = "ui.tool_window"
+driver = "process"
+priority = 100
+placement = "bottom"
+slot_id = "audio_spectrogram"
+title = "声纹与媒体"

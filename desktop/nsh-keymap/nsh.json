@@ -1,0 +1,13 @@
+{
+  "name": "Pitta Keymap",
+  "id": "com.pitta.keymap",
+  "version": "0.1.0",
+  "build": 1,
+  "theme": "theme.json",
+  "appearance": "system",
+  "window": {
+    "title": "Pitta Keymap",
+    "defaultSize": { "width": 1024, "height": 600 },
+    "minSize": { "width": 800, "height": 500 }
+  }
+}

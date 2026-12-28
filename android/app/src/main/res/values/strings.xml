@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">pica</string>
+    <string name="shortcut_voice_short">语音速记</string>
+    <string name="shortcut_voice_long">Pica 极速语音速记</string>
+    <string name="shortcut_voice_desc">一键唤醒应用录音记录鸟种</string>
+    <string name="notification_channel_birdsong">听鸟鸣</string>
+</resources>

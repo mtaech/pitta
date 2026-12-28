@@ -1,0 +1,66 @@
+# 原生进程版专职鸟类检测器：模型经宿主推理服务（photo-inference-broker）在独立进程中运行；
+# 插件进程只负责把 detect 请求转发到 host.inference.vision.detect 并回传结果。
+schema = 1
+id = "pitta.detector.bird"
+name = "专职鸟类高召回检测器（YOLO11s）"
+version = "1.0.0"
+category = "recognition"
+vendor = "Pitta Official"
+summary = "YOLO11s 专职鸟类与哺乳类高召回外部可升级检测插件"
+pitta_version = ">=0.2.0, <2.0.0"
+onnx_opset = 18
+license = "AGPL-3.0"
+commercial_ok = false
+estimated_ram_mb = 100
+targets = ["desktop"]
+permissions = ["photo.read"]
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "detect"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "recognize.detector"
+driver = "process"
+priority = 100
+model_file = "bird_det.onnx"
+class_map_file = "class_map.json"
+output_layout = "ultralytics_transposed"
+box_coords = "pixel"
+input_size = 640
+provided_classes = ["bird", "mammal"]
+is_bird_specialist = true
+score_threshold = 0.25
+standalone_min_score = 0.45
+nms_iou = 0.45
+non_bio_suppress_ratio = 1.15
+collapse_plant_hierarchy = false
+collapse_animal_hierarchy = false
+
+[[settings_schema]]
+key = "score_threshold"
+label = "协同模式检测分阈值"
+kind = "slider"
+min = 0.1
+max = 0.8
+step = 0.05
+default_value = 0.25
+
+[[settings_schema]]
+key = "standalone_min_score"
+label = "独立模式最低检测分门槛"
+kind = "slider"
+min = 0.2
+max = 0.9
+step = 0.05
+default_value = 0.45
+
+[[settings_schema]]
+key = "nms_iou"
+label = "同类 NMS IoU 阈值"
+kind = "slider"
+min = 0.2
+max = 0.8
+step = 0.05
+default_value = 0.45

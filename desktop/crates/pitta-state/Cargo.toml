@@ -1,0 +1,23 @@
+[package]
+name = "pitta-state"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+photo-domain = { path = "../photo-domain" }
+photo-engine = { path = "../photo-engine" }
+photo-config = { path = "../photo-config" }
+photo-recognize = { path = "../photo-recognize" }
+photo-plugin = { path = "../photo-plugin" }
+photo-plugins = { path = "../photo-plugins" }
+pitta-model = { path = "../pitta-model" }
+pitta-theme = { path = "../pitta-theme" }
+pitta-imaging = { path = "../pitta-imaging" }
+chrono.workspace = true
+parking_lot.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

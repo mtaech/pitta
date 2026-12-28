@@ -1,0 +1,166 @@
+name: NSH Package
+
+on:
+  push:
+    tags:
+      - "nsh-v*"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+concurrency:
+  group: nsh-package-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    name: Package NSH (${{ matrix.label }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            label: "Linux"
+            os: ubuntu-latest
+            artifact_name: pitta-nsh-linux
+          - platform: macos
+            label: "macOS"
+            os: macos-latest
+            artifact_name: pitta-nsh-macos
+          - platform: windows
+            label: "Windows"
+            os: windows-latest
+            artifact_name: pitta-nsh-windows
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            pkg-config \
+            clang \
+            libclang-dev \
+            libgtk-4-dev \
+            libxkbcommon-dev \
+            libxkbcommon-x11-dev \
+            libwayland-dev \
+            libx11-xcb-dev \
+            libxcb1-dev \
+            libfontconfig-dev \
+            libfreetype-dev \
+            libvulkan-dev
+
+      - name: Install nsh (Linux / macOS)
+        if: matrix.platform == 'linux' || matrix.platform == 'macos'
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl -fsSL https://nsh.dev/install.sh | sh
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install nsh (Windows)
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          irm https://nsh.dev/install.ps1 | iex
+          foreach ($candidate in @(
+            (Join-Path $env:USERPROFILE ".local\bin"),
+            (Join-Path $env:LOCALAPPDATA "nsh\bin")
+          )) {
+            if (Test-Path $candidate) {
+              $candidate | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+            }
+          }
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: stable
+
+      - name: Cache Cargo registry and target directory
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            desktop -> target
+            desktop/nsh/ext/pitta-native -> target
+          shared-key: "nsh-package-${{ matrix.platform }}"
+          cache-on-failure: true
+
+      - name: Package Linux app (with extensions and SHA-256)
+        if: matrix.platform == 'linux'
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash desktop/scripts/package-nsh-linux.sh --out "${{ github.workspace }}/.scratch/nsh-pkg-out"
+
+      - name: Package macOS app
+        if: matrix.platform == 'macos'
+        shell: bash
+        working-directory: desktop/nsh
+        run: |
+          set -euo pipefail
+          out_dir="${{ github.workspace }}/.scratch/nsh-pkg-out"
+          mkdir -p "$out_dir"
+          nsh --version
+          nsh package --target macos --out "$out_dir"
+          ls -lh "$out_dir"
+
+      - name: Package Windows app
+        if: matrix.platform == 'windows'
+        shell: pwsh
+        working-directory: desktop/nsh
+        run: |
+          $ErrorActionPreference = "Stop"
+          $outDir = Join-Path "${{ github.workspace }}" ".scratch\nsh-pkg-out"
+          New-Item -ItemType Directory -Force -Path $outDir | Out-Null
+          nsh --version
+          nsh package --target windows --out $outDir
+          Get-ChildItem -Force $outDir
+
+      - name: Upload packaged artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact_name }}
+          path: .scratch/nsh-pkg-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  pitta-pack:
+    name: Build & test tools/pitta-pack
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Go toolchain
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: tools/pitta-pack/go.mod
+
+      - name: Vet, test, and build pitta-pack
+        shell: bash
+        working-directory: tools/pitta-pack
+        run: |
+          set -euo pipefail
+          go vet ./... && go test ./... && go build .
+          ls -lh pitta-pack
+
+      - name: Upload pitta-pack binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: pitta-pack-linux-x64
+          path: tools/pitta-pack/pitta-pack
+          if-no-files-found: error
+          retention-days: 14

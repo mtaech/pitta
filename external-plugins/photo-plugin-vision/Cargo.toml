@@ -1,0 +1,22 @@
+[package]
+name = "photo-plugin-vision"
+version = "0.2.0"
+edition = "2024"
+workspace = "../../desktop"
+
+[dependencies]
+pitta-builtin-backends = { path = "../../desktop/crates/pitta-builtin-backends" }
+
+[dev-dependencies]
+photo-plugin = { path = "../../desktop/crates/photo-plugin" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp", "bmp", "gif"] }
+serde_json = "1"
+tempfile = "3"
+
+[[bin]]
+name = "photo-plugin-vision"
+path = "src/main.rs"
+
+[lib]
+name = "photo_plugin_vision"
+path = "src/lib.rs"

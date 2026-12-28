@@ -1,0 +1,141 @@
+// Historical: early WASI/WIT Component Model draft (2026-12-16).
+// Pitta v0.3+ plugins run as native OS processes communicating with the host
+// over a local socket (Unix domain socket / Windows loopback TCP) using
+// length-prefixed JSON-RPC 2.0 (`PITTA_SOCKET` + `PITTA_TOKEN`).
+// See `desktop/sdk/README.md` and `desktop/docs/adr/0012-plugin-system.md`
+// for the active process-plugin protocol.
+
+package pitta:plugin@0.1.0;
+
+interface host {
+    record http-header {
+        name: string,
+        value: string,
+    }
+
+    record http-req {
+        method: string,
+        url: string,
+        headers: list<http-header>,
+        body: option<list<u8>>,
+        timeout-ms: option<u32>,
+    }
+
+    record http-resp {
+        status: u16,
+        headers: list<http-header>,
+        body: list<u8>,
+    }
+
+    record taxon-match {
+        latin-name: string,
+        common-name-zh: option<string>,
+        common-name-en: option<string>,
+        family: option<string>,
+        order-name: option<string>,
+        protection-level: option<string>,
+    }
+
+    log: func(level: u8, msg: string);
+    http-request: func(req: http-req) -> result<http-resp, string>;
+    lookup-taxon: func(latin: string) -> option<taxon-match>;
+}
+
+interface ui {
+    record export-payload-file {
+        rel-name: string,
+        bytes: list<u8>,
+    }
+
+    record notify-effect {
+        message: string,
+        is-error: bool,
+    }
+
+    record apply-taxon-effect {
+        rel-path: string,
+        subject-index: u32,
+        latin-name: string,
+        common-name: option<string>,
+        confidence: f32,
+        mark-verified: bool,
+        overwrite-verified: bool,
+    }
+
+    record update-keywords-effect {
+        rel-paths: list<string>,
+        add: list<string>,
+        remove: list<string>,
+    }
+
+    record set-marks-effect {
+        rel-paths: list<string>,
+        rating: option<u8>,
+        flag: option<string>,
+        color-label: option<string>,
+    }
+
+    record jump-to-photo-effect {
+        folder: string,
+        rel-path: string,
+    }
+
+    record start-job-effect {
+        job-id: string,
+        label: string,
+    }
+
+    variant host-effect {
+        notify(notify-effect),
+        apply-taxon(apply-taxon-effect),
+        update-keywords(update-keywords-effect),
+        set-marks(set-marks-effect),
+        write-export-files(list<export-payload-file>),
+        jump-to-photo(jump-to-photo-effect),
+        open-dialog(string),
+        close-dialog,
+        set-preview-overlay(string),
+        start-background-job(start-job-effect),
+    }
+
+    record ui-response {
+        tree-json: option<string>,
+        effects: list<host-effect>,
+    }
+
+    render-slot: func(slot-id: string, ctx-json: string, event-json: option<string>)
+        -> result<ui-response, string>;
+}
+
+interface provider {
+    record classified-result {
+        latin-name: string,
+        common-name: option<string>,
+        confidence: f32,
+        backend: option<string>,
+    }
+
+    record export-file {
+        rel-name: string,
+        bytes: list<u8>,
+    }
+
+    record image-tag {
+        tag-key: string,
+        label: string,
+        namespace: string,
+        confidence: f32,
+        show-badge: bool,
+    }
+
+    classify-crop: func(image-bytes: list<u8>, region: string) -> result<classified-result, string>;
+    export-records: func(items-json: string) -> result<list<export-file>, string>;
+    tag-image: func(image-bytes: list<u8>, bbox-json: option<string>, domains: list<string>)
+        -> result<list<image-tag>, string>;
+}
+
+world pitta-plugin {
+    import host;
+    export ui;
+    export provider;
+}

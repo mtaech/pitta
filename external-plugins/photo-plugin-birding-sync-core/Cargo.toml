@@ -1,0 +1,12 @@
+[package]
+name = "photo-plugin-birding-sync-core"
+version = "0.2.0"
+edition = "2024"
+workspace = "../../desktop"
+
+[dependencies]
+pitta-builtin-backends = { path = "../../desktop/crates/pitta-builtin-backends" }
+
+[lib]
+name = "photo_plugin_birding_sync_core"
+path = "src/lib.rs"

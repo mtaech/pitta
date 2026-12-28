@@ -1,0 +1,15 @@
+[package]
+name = "pitta-imaging"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+photo-domain = { path = "../photo-domain" }
+photo-engine = { path = "../photo-engine" }
+photo-config = { path = "../photo-config" }
+image.workspace = true
+parking_lot.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

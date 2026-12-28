@@ -1,0 +1,6 @@
+# 已按用户要求解除构建并发与 I/O 优先级限制，默认使用全部核心全速构建。
+[target.x86_64-unknown-linux-gnu]
+rustflags = ["-L", "local-lib"]
+
+[env]
+LD_LIBRARY_PATH = { value = "local-lib", relative = true }

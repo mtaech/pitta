@@ -1,0 +1,9 @@
+{
+  "id": "field-journal-card",
+  "name": "野外手账卡片",
+  "description": "48px 档案纸留白边框 + 0.5px 细发丝线，底部左右分区展示物种、地点与 EXIF 参数",
+  "borderPx": 48,
+  "showExif": true,
+  "showSpecies": true,
+  "footerTemplate": "{taxon.common_zh} ({taxon.latin}) | {capture.date} {capture.location} | {exif.camera} {exif.lens} {exif.focal_length} {exif.aperture} {exif.shutter} ISO {exif.iso}"
+}

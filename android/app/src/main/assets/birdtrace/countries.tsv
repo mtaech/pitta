@@ -1,0 +1,185 @@
+CN	中国	China
+GLOBAL	全球（不限地区）	Global / Worldwide
+JP	日本	Japan
+KR	韩国	South Korea
+TH	泰国	Thailand
+MY	马来西亚	Malaysia
+SG	新加坡	Singapore
+VN	越南	Vietnam
+ID	印度尼西亚	Indonesia
+PH	菲律宾	Philippines
+IN	印度	India
+LK	斯里兰卡	Sri Lanka
+NP	尼泊尔	Nepal
+BT	不丹	Bhutan
+MM	缅甸	Myanmar
+LA	老挝	Laos
+KH	柬埔寨	Cambodia
+MN	蒙古	Mongolia
+KZ	哈萨克斯坦	Kazakhstan
+UZ	乌兹别克斯坦	Uzbekistan
+KG	吉尔吉斯斯坦	Kyrgyzstan
+TJ	塔吉克斯坦	Tajikistan
+TM	土库曼斯坦	Turkmenistan
+PK	巴基斯坦	Pakistan
+BD	孟加拉国	Bangladesh
+AF	阿富汗	Afghanistan
+IR	伊朗	Iran
+IQ	伊拉克	Iraq
+TR	土耳其	Turkey
+GE	格鲁吉亚	Georgia
+AM	亚美尼亚	Armenia
+AZ	阿塞拜疆	Azerbaijan
+IL	以色列	Israel
+JO	约旦	Jordan
+OM	阿曼	Oman
+AE	阿联酋	United Arab Emirates
+SA	沙特阿拉伯	Saudi Arabia
+QA	卡塔尔	Qatar
+KW	科威特	Kuwait
+BH	巴林	Bahrain
+YE	也门	Yemen
+LB	黎巴嫩	Lebanon
+SY	叙利亚	Syria
+CY	塞浦路斯	Cyprus
+BN	文莱	Brunei
+TL	东帝汶	Timor-Leste
+MV	马尔代夫	Maldives
+KP	朝鲜	North Korea
+AU	澳大利亚	Australia
+NZ	新西兰	New Zealand
+PG	巴布亚新几内亚	Papua New Guinea
+FJ	斐济	Fiji
+SB	所罗门群岛	Solomon Islands
+VU	瓦努阿图	Vanuatu
+NC	新喀里多尼亚	New Caledonia
+WS	萨摩亚	Samoa
+TO	汤加	Tonga
+PW	帕劳	Palau
+PF	法属波利尼西亚	French Polynesia
+GB	英国	United Kingdom
+DE	德国	Germany
+FR	法国	France
+ES	西班牙	Spain
+PT	葡萄牙	Portugal
+IT	意大利	Italy
+CH	瑞士	Switzerland
+AT	奥地利	Austria
+NL	荷兰	Netherlands
+BE	比利时	Belgium
+LU	卢森堡	Luxembourg
+IE	爱尔兰	Ireland
+NO	挪威	Norway
+SE	瑞典	Sweden
+FI	芬兰	Finland
+DK	丹麦	Denmark
+IS	冰岛	Iceland
+PL	波兰	Poland
+CZ	捷克	Czechia
+SK	斯洛伐克	Slovakia
+HU	匈牙利	Hungary
+RO	罗马尼亚	Romania
+BG	保加利亚	Bulgaria
+GR	希腊	Greece
+HR	克罗地亚	Croatia
+SI	斯洛文尼亚	Slovenia
+RS	塞尔维亚	Serbia
+BA	波黑	Bosnia and Herzegovina
+ME	黑山	Montenegro
+AL	阿尔巴尼亚	Albania
+MK	北马其顿	North Macedonia
+UA	乌克兰	Ukraine
+BY	白俄罗斯	Belarus
+MD	摩尔多瓦	Moldova
+EE	爱沙尼亚	Estonia
+LV	拉脱维亚	Latvia
+LT	立陶宛	Lithuania
+RU	俄罗斯	Russia
+MT	马耳他	Malta
+US	美国	United States
+CA	加拿大	Canada
+MX	墨西哥	Mexico
+CR	哥斯达黎加	Costa Rica
+PA	巴拿马	Panama
+GT	危地马拉	Guatemala
+BZ	伯利兹	Belize
+HN	洪都拉斯	Honduras
+NI	尼加拉瓜	Nicaragua
+SV	萨尔瓦多	El Salvador
+CU	古巴	Cuba
+JM	牙买加	Jamaica
+DO	多米尼加	Dominican Republic
+HT	海地	Haiti
+PR	波多黎各	Puerto Rico
+BS	巴哈马	Bahamas
+TT	特立尼达和多巴哥	Trinidad and Tobago
+BB	巴巴多斯	Barbados
+GL	格陵兰	Greenland
+CO	哥伦比亚	Colombia
+PE	秘鲁	Peru
+EC	厄瓜多尔	Ecuador
+BR	巴西	Brazil
+AR	阿根廷	Argentina
+CL	智利	Chile
+BO	玻利维亚	Bolivia
+VE	委内瑞拉	Venezuela
+PY	巴拉圭	Paraguay
+UY	乌拉圭	Uruguay
+GY	圭亚那	Guyana
+SR	苏里南	Suriname
+GF	法属圭亚那	French Guiana
+FK	福克兰群岛	Falkland Islands
+KE	肯尼亚	Kenya
+TZ	坦桑尼亚	Tanzania
+ZA	南非	South Africa
+UG	乌干达	Uganda
+ET	埃塞俄比亚	Ethiopia
+MG	马达加斯加	Madagascar
+NA	纳米比亚	Namibia
+BW	博茨瓦纳	Botswana
+ZW	津巴布韦	Zimbabwe
+ZM	赞比亚	Zambia
+MW	马拉维	Malawi
+MZ	莫桑比克	Mozambique
+RW	卢旺达	Rwanda
+BI	布隆迪	Burundi
+MA	摩洛哥	Morocco
+EG	埃及	Egypt
+TN	突尼斯	Tunisia
+DZ	阿尔及利亚	Algeria
+GH	加纳	Ghana
+CM	喀麦隆	Cameroon
+NG	尼日利亚	Nigeria
+SN	塞内加尔	Senegal
+GM	冈比亚	Gambia
+CI	科特迪瓦	Cote d'Ivoire
+GA	加蓬	Gabon
+CG	刚果（布）	Republic of the Congo
+CD	刚果（金）	DR Congo
+AO	安哥拉	Angola
+SD	苏丹	Sudan
+SS	南苏丹	South Sudan
+SO	索马里	Somalia
+DJ	吉布提	Djibouti
+ER	厄立特里亚	Eritrea
+LY	利比亚	Libya
+ML	马里	Mali
+NE	尼日尔	Niger
+TD	乍得	Chad
+BF	布基纳法索	Burkina Faso
+BJ	贝宁	Benin
+TG	多哥	Togo
+GN	几内亚	Guinea
+SL	塞拉利昂	Sierra Leone
+LR	利比里亚	Liberia
+MR	毛里塔尼亚	Mauritania
+CV	佛得角	Cabo Verde
+MU	毛里求斯	Mauritius
+SC	塞舌尔	Seychelles
+RE	留尼汪	Reunion
+SZ	斯威士兰	Eswatini
+LS	莱索托	Lesotho
+CF	中非	Central African Republic
+GQ	赤道几内亚	Equatorial Guinea
+ST	圣多美和普林西比	Sao Tome and Principe
+KM	科摩罗	Comoros

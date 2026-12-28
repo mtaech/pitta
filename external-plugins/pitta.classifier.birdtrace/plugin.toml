@@ -1,0 +1,48 @@
+# 原生进程版 BirdTrace：插件可执行文件由 bin/photo-plugin-vision 提供（需按平台构建后放入插件 bin/）。
+schema = 1
+id = "pitta.classifier.birdtrace"
+name = "BirdTrace 鸟类专精识别（进程插件）"
+version = "1.0.0"
+category = "recognition"
+vendor = "Pitta Official"
+summary = "通过宿主推理服务完成 BirdTrace 模型鸟类专精分类"
+pitta_version = ">=0.2.0, <2.0.0"
+onnx_opset = 18
+license = "CC-BY-NC-4.0"
+commercial_ok = false
+estimated_ram_mb = 280
+targets = ["desktop", "android"]
+permissions = ["photo.read"]
+
+[dependencies]
+recommends = ["pitta.detector.bird@^1.0"]
+enhances = ["extension:recognize.taxon_index(can_verify_coarse=true)"]
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "birdtrace"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "recognize.specialist"
+driver = "process"
+domains = ["Aves"]
+trigger_classes = ["bird"]
+priority = 100
+model_file = "birdtrace.onnx"
+map_file = "birdtrace_map.json"
+region_filter = "bird_regions_and_countries"
+
+[extensions.preprocess]
+input_size = 384
+crop_mode = "square_context"
+pad_scale = 1.30
+normalize = "unit_0_1"
+
+[extensions.routing]
+standard = true
+direct_min_det_score = 0.60
+verify_below_confidence = 85.0
+standalone_min_det_score = 0.45
+standalone_min_confidence = 55.0
+standalone_allow_whole_image = false

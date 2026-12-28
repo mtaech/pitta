@@ -1,0 +1,16 @@
+[package]
+name = "photo-plugin-ebird"
+version = "0.2.0"
+edition = "2024"
+workspace = "../../desktop"
+
+[dependencies]
+pitta-builtin-backends = { path = "../../desktop/crates/pitta-builtin-backends" }
+
+[[bin]]
+name = "photo-plugin-ebird"
+path = "src/main.rs"
+
+[lib]
+name = "photo_plugin_ebird"
+path = "src/lib.rs"

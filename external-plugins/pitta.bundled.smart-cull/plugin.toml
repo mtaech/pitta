@@ -1,0 +1,71 @@
+schema = 1
+id = "pitta.bundled.smart-cull"
+name = "AI 画质评分与连拍初筛"
+version = "0.2.0"
+category = "culling"
+vendor = "Pitta Official"
+summary = "主体锐度/鸟眼锐度评分与三档连拍自动选优"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "photo.write_metadata",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-tools"
+args = ["--mode", "smart-cull"]
+timeout_ms = 330000
+
+[[extensions]]
+point = "cull.quality_scorer"
+driver = "process"
+priority = 100
+
+[[extensions]]
+point = "cull.burst_policy"
+driver = "process"
+priority = 100
+
+[[actions]]
+id = "cull.burst_best_frame"
+label = "连拍选优"
+add_to_group = "GridCullMenu"
+when = "writable_dir"
+priority = 90
+command = "cull.burst_best_frame"
+
+[[actions]]
+id = "cull.evaluate_quality"
+label = "评估当前目录画质分"
+add_to_group = "GridCullMenu"
+when = "writable_dir"
+priority = 85
+command = "cull.evaluate_quality"
+
+[[actions]]
+id = "cull.auto_cull"
+label = "智能初筛"
+add_to_group = "GridCullMenu"
+when = "writable_dir"
+priority = 80
+command = "cull.auto_cull"
+
+[[settings_schema]]
+key = "burst_gap_seconds"
+label = "连拍聚类间隔 (秒)"
+kind = "slider"
+min = 0.5
+max = 10.0
+step = 0.5
+default_value = 2.0

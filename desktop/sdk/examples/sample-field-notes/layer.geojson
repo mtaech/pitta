@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "name": "sample_wetland_reserves",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "reserve-poyang",
+        "name": "鄱阳湖国家级自然保护区",
+        "level": "国家级",
+        "category": "内陆湿地与水域生态系统",
+        "key_species": ["白鹤", "东方白鹳", "小天鹅"]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [115.85, 29.05],
+            [116.35, 29.05],
+            [116.35, 29.38],
+            [115.85, 29.38],
+            [115.85, 29.05]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "reserve-yancheng",
+        "name": "盐城湿地珍禽国家级自然保护区",
+        "level": "国家级",
+        "category": "滨海湿地",
+        "key_species": ["丹顶鹤", "勺嘴鹬", "黑嘴鸥"]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [120.20, 33.25],
+            [120.65, 33.25],
+            [120.65, 33.75],
+            [120.20, 33.75],
+            [120.20, 33.25]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "minimal_polaroid",
+  "name": "极简拍立得",
+  "description": "暖白画框，居中留白",
+  "borderPx": 40,
+  "showExif": true,
+  "showSpecies": true
+}

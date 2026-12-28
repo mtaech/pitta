@@ -1,0 +1,230 @@
+{
+  "type": "FeatureCollection",
+  "name": "中国观鸟热点",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "江苏盐城条子泥湿地",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          120.9,
+          32.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "江苏南京紫金山",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.84,
+          32.06
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "上海崇明东滩",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          121.9,
+          31.52
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "北京野鸭湖",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          115.87,
+          40.42
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "河北北戴河",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.5,
+          39.83
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "山东黄河三角洲",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          118.98,
+          37.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "江西鄱阳湖",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          116.25,
+          29.15
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "湖南洞庭湖",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          112.95,
+          29.3
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "云南剑川剑湖",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          99.9,
+          26.53
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "云南昆明滇池",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.68,
+          24.85
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "四川若尔盖湿地",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          102.96,
+          33.58
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "青海湖",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          100.2,
+          36.9
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "新疆巴音布鲁克",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          84.15,
+          42.75
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "黑龙江扎龙",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          124.2,
+          46.98
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "福建闽江河口",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          119.65,
+          26.05
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "广东深圳红树林",
+        "level": "热点"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          114,
+          22.52
+        ]
+      }
+    }
+  ]
+}

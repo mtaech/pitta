@@ -1,0 +1,128 @@
+{
+  "type": "v_stack",
+  "gap": "md",
+  "children": [
+    {
+      "type": "section",
+      "title": "野外观测笔记",
+      "collapsible": false,
+      "children": [
+        {
+          "type": "h_stack",
+          "gap": "sm",
+          "align": "center",
+          "children": [
+            {
+              "type": "badge",
+              "label": "保护区图层已挂载",
+              "tone": "info"
+            },
+            {
+              "type": "badge",
+              "label": "示例插件 v0.1.0",
+              "tone": "neutral"
+            }
+          ]
+        },
+        {
+          "type": "key_value",
+          "label": "生境类型",
+          "value": "河口滩涂湿地",
+          "mono": false
+        },
+        {
+          "type": "key_value",
+          "label": "样线编号",
+          "value": "PYL-2026-W04",
+          "mono": true
+        },
+        {
+          "type": "text",
+          "value": "支持按当前目录已识别物种生成 Markdown 野外手账并叠加示范湿地保护区边界。",
+          "style": "caption",
+          "tone": "muted"
+        }
+      ]
+    },
+    {
+      "type": "divider"
+    },
+    {
+      "type": "section",
+      "title": "快速记录与导出",
+      "collapsible": true,
+      "children": [
+        {
+          "type": "select",
+          "id": "habitat-select",
+          "label": "生境预设",
+          "value": "wetland",
+          "options": [
+            { "value": "wetland", "label": "湖泊湿地" },
+            { "value": "forest", "label": "山地阔叶林" },
+            { "value": "coast", "label": "海岸潮间带" }
+          ]
+        },
+        {
+          "type": "toggle",
+          "id": "include-needs-review",
+          "label": "包含待确认物种记录",
+          "checked": true
+        },
+        {
+          "type": "text_input",
+          "id": "observer-note",
+          "placeholder": "输入天气、潮汐或行为备注",
+          "value": "",
+          "secret": false
+        },
+        {
+          "type": "h_stack",
+          "gap": "sm",
+          "align": "center",
+          "children": [
+            {
+              "type": "button",
+              "id": "save-note",
+              "label": "暂存备注",
+              "variant": "secondary",
+              "disabled": false
+            },
+            {
+              "type": "button",
+              "id": "export-md",
+              "label": "导出笔记",
+              "variant": "primary",
+              "disabled": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "section",
+      "title": "示范保护区摘要",
+      "collapsible": true,
+      "children": [
+        {
+          "type": "list",
+          "items": [
+            {
+              "id": "poyang",
+              "title": "鄱阳湖国家级自然保护区",
+              "subtitle": "越冬水鸟核心栖息地",
+              "badge": "国家级"
+            },
+            {
+              "id": "yancheng",
+              "title": "盐城湿地珍禽国家级自然保护区",
+              "subtitle": "东亚-澳大利西亚迁飞通道关键停歇地",
+              "badge": "国家级"
+            }
+          ],
+          "empty_text": "暂无叠加保护区"
+        }
+      ]
+    }
+  ]
+}

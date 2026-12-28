@@ -1,0 +1,17 @@
+[package]
+name = "pitta-model"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+photo-domain = { path = "../photo-domain" }
+photo-engine = { path = "../photo-engine" }
+photo-config = { path = "../photo-config" }
+photo-recognize = { path = "../photo-recognize" }
+photo-plugin = { path = "../photo-plugin" }
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

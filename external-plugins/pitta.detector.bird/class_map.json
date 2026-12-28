@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "model": "yolo11s-coco-bird",
+  "num_classes": 80,
+  "classes": {
+    "14": "bird",
+    "15": "mammal",
+    "16": "mammal",
+    "17": "mammal",
+    "18": "mammal",
+    "19": "mammal",
+    "20": "mammal",
+    "21": "mammal",
+    "22": "mammal",
+    "23": "mammal"
+  }
+}

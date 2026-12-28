@@ -1,0 +1,78 @@
+schema = 1
+id = "org.pitta.sample-field-notes"
+name = "野外笔记与保护区示例"
+version = "0.1.0"
+category = "view"
+vendor = "Pitta SDK"
+summary = "示例插件：演示右侧笔记面板、信息段、出图模板、记录导出与保护区地图图层"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "MIT"
+commercial_ok = true
+estimated_ram_mb = 8
+targets = ["desktop"]
+permissions = ["ui.panel", "photo.read", "fs.export"]
+
+[[extensions]]
+point = "ui.tool_window"
+driver = "declarative_ui"
+slot_id = "sample-field-notes.panel"
+title = "野外笔记"
+placement = "right"
+icon = "notebook"
+ui_file = "ui_tree.json"
+
+[[extensions]]
+point = "ui.inspector_section"
+driver = "declarative_ui"
+slot_id = "sample-field-notes.inspector"
+title = "生境与观测备注"
+ui_file = "ui_tree.json"
+
+[[extensions]]
+point = "studio.template"
+driver = "declarative_json"
+template_id = "field-journal-card"
+title = "野外手账卡片"
+template_file = "studio_template.json"
+
+[[extensions]]
+point = "record.exporter"
+driver = "declarative_template"
+exporter_id = "field-notes-markdown"
+title = "野外笔记 Markdown"
+extension = "md"
+template_file = "exporter_template.json"
+
+[[extensions]]
+point = "ui.map_layer"
+driver = "geojson_overlay"
+layer_id = "sample-wetland-reserves"
+title = "示范湿地保护区边界"
+geojson_file = "layer.geojson"
+
+[[actions]]
+id = "sample-field-notes.export-md"
+label = "导出野外笔记 (Markdown)"
+add_to_group = "ImportExportMenu"
+extension_point = "record.exporter"
+when = "has_photos"
+
+[[files]]
+path = "exporter_template.json"
+size_bytes = 713
+sha256 = "86e39eb5e851f4198872ae0707db35909792fba3c8ec22ee74a389df65102a9b"
+
+[[files]]
+path = "layer.geojson"
+size_bytes = 1205
+sha256 = "06f6ee3fa8295d3ca286420deed6e8426d8b89cb89a92d2ecbe737881c02aafb"
+
+[[files]]
+path = "studio_template.json"
+size_bytes = 438
+sha256 = "164b77bb2e60215ff6a5e55d855095854df9e252d39f1579d9dae9b722f41937"
+
+[[files]]
+path = "ui_tree.json"
+size_bytes = 3288
+sha256 = "b751f435bb7bd9e0d581350e53ed6df748fbaa6e59fc271d8bd9c9bee5945802"

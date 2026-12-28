@@ -1,0 +1,75 @@
+schema = 1
+id = "pitta.bundled.xmp-interop"
+name = "XMP 旁车与外部编辑器"
+version = "0.2.0"
+category = "interop"
+vendor = "Pitta Official"
+summary = "Adobe XMP 旁车无损读写互通与外部修图软件调起"
+pitta_version = ">=0.2.0, <2.0.0"
+license = "GPL-3.0-or-later"
+commercial_ok = true
+estimated_ram_mb = 0
+targets = ["desktop"]
+permissions = [
+    "ui.panel",
+    "photo.read",
+    "fs.export",
+]
+files = []
+
+[dependencies]
+requires = []
+recommends = []
+enhances = []
+
+[process]
+command = "bin/photo-plugin-xmp"
+timeout_ms = 330000
+
+[[extensions]]
+point = "metadata.sidecar"
+driver = "process"
+priority = 100
+
+[[extensions]]
+point = "external.tool"
+driver = "process"
+priority = 100
+
+[[actions]]
+id = "interop.export_xmp"
+label = "导出 XMP 旁车"
+add_to_group = "ImportExportMenu"
+when = "writable_dir"
+priority = 60
+command = "interop.export_xmp"
+
+[[actions]]
+id = "interop.open_external_editor"
+label = "在外部编辑器中打开"
+add_to_group = "PhotoContextMenu"
+when = "has_selection"
+priority = 60
+command = "interop.open_external_editor"
+
+[[settings_schema]]
+key = "include_adjustments"
+label = "导出 XMP 时写入 crs 调色参数"
+kind = "toggle"
+default_value = true
+
+[[settings_schema]]
+key = "include_ai_tags"
+label = "导出 XMP 时写入 AI 自动标签"
+kind = "toggle"
+default_value = false
+description = "开启后将未否决的 AI 图片标签一并写入 dc:subject（默认关闭，仅导出手动关键词）"
+
+[[settings_schema]]
+key = "external_editor_path"
+label = "外部编辑器路径"
+kind = "text"
+secret = false
+placeholder = "可执行文件路径，留空使用系统默认应用"
+default_value = ""
+description = "用于打开选中照片的外部修图软件可执行文件路径，留空则使用系统默认应用"

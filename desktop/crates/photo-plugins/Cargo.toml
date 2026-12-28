@@ -1,0 +1,21 @@
+[package]
+name = "photo-plugins"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+base64 = { workspace = true }
+photo-config = { path = "../photo-config" }
+photo-engine = { path = "../photo-engine" }
+photo-plugin = { path = "../photo-plugin" }
+photo-recognize = { path = "../photo-recognize" }
+
+image = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+toml = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }
+tempfile = { workspace = true }

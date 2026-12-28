@@ -1,0 +1,5 @@
+{"scientific_name":"Corvus corone","source":"ebird","key_type":"species_code","key_value":"hoocro1","reason":"eBird 把冠小嘴乌鸦 Corvus cornix 单列；本站骨干（郑四∩AviList）只有小嘴乌鸦 Corvus corone，这码归它"}
+{"scientific_name":"Porphyrio porphyrio","source":"ebird","key_type":"species_code","key_value":"purswa3","reason":"eBird 拆出灰头紫水鸡 Porphyrio poliocephalus；本站骨干只有紫水鸡 Porphyrio porphyrio（郑四口径），这码归它"}
+{"scientific_name":"Apus pacificus","source":"ebird","key_type":"species_code","key_value":"saaswi1","reason":"eBird 拆出 Salim Ali's Swift Apus salimalii；本站骨干并入白腰雨燕 Apus pacificus，这码归它"}
+{"scientific_name":"Pericrocotus flammeus","source":"ebird","key_type":"species_code","key_value":"scamin1","reason":"同一个 Scarlet Minivet／赤红山椒鸟：eBird 用学名 Pericrocotus speciosus，本站骨干写 P. flammeus，只是学名口径不同"}
+{"scientific_name":"Saxicola maurus","source":"ebird","key_type":"species_code","key_value":"stonec7","reason":"eBird 拆出东亚石䳭 Saxicola stejnegeri；本站骨干只有黑喉石䳭 Saxicola maurus，这码归它"}

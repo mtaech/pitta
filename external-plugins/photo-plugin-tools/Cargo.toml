@@ -1,0 +1,24 @@
+[package]
+name = "photo-plugin-tools"
+version = "0.2.0"
+edition = "2024"
+workspace = "../../desktop"
+
+[dependencies]
+photo-plugin = { path = "../../desktop/crates/photo-plugin" }
+photo-domain = { path = "../../desktop/crates/photo-domain" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp", "bmp", "gif"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde"] }
+sha2 = "0.10"
+ureq = "3"
+
+[[bin]]
+name = "photo-plugin-tools"
+path = "src/main.rs"
+
+[lib]
+name = "photo_plugin_tools"
+path = "src/lib.rs"

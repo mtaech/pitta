@@ -1,0 +1,7 @@
+{
+  "name": "视频与鸟鸣录音预览",
+  "id": "com.pitta.ext.multimodal-media",
+  "version": "0.2.0",
+  "build": 2,
+  "entry": "src/index.tsx"
+}

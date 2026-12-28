@@ -1,0 +1,47 @@
+# 原生进程版 SCUNet：插件可执行文件由 bin/photo-plugin-vision 提供（需按平台构建后放入插件 bin/）。
+# 模型经宿主推理服务（photo-inference-broker）在独立进程中运行；插件进程只负责参数转发与结果转换。
+schema = 1
+id = "pitta.enhance.scunet-psnr"
+name = "SCUNet 高感图像降噪 (PSNR)"
+version = "1.0.0"
+category = "enhance"
+vendor = "Pitta Official"
+summary = "高 ISO 飞羽/暗光实拍降噪，100% 还原细节质感"
+pitta_version = ">=0.2.0, <2.0.0"
+onnx_opset = 18
+license = "Apache-2.0"
+commercial_ok = true
+estimated_ram_mb = 450
+targets = ["desktop"]
+permissions = ["photo.read"]
+
+[process]
+command = "bin/photo-plugin-vision"
+args = ["--mode", "denoise"]
+timeout_ms = 1200000
+
+[[extensions]]
+point = "enhance.denoiser"
+driver = "process"
+priority = 100
+model_file = "scunet_color_real_psnr.onnx"
+input_name = "image"
+output_name = "denoised"
+tile_size = 640
+overlap = 64
+align_multiple = 64
+default_strength = 1.0
+
+[[settings_schema]]
+key = "tile_size"
+label = "分块尺寸"
+kind = "select"
+default_value = "640"
+
+[[settings_schema.options]]
+value = "512"
+label = "512 px（更省内存）"
+
+[[settings_schema.options]]
+value = "640"
+label = "640 px（默认均衡）"

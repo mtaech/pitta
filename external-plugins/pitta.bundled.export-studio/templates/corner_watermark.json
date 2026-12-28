@@ -1,0 +1,8 @@
+{
+  "id": "corner_watermark",
+  "name": "角标水印",
+  "description": "满幅画面，底角渐变叠加",
+  "borderPx": 0,
+  "showExif": true,
+  "showSpecies": true
+}

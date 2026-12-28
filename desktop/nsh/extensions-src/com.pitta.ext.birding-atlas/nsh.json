@@ -1,0 +1,7 @@
+{
+  "name": "观鸟名录与新种保护体系",
+  "id": "com.pitta.ext.birding-atlas",
+  "version": "0.2.0",
+  "build": 1,
+  "entry": "src/index.tsx"
+}

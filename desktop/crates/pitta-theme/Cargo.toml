@@ -1,0 +1,9 @@
+[package]
+name = "pitta-theme"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+photo-config = { path = "../photo-config" }
+serde.workspace = true
+serde_json.workspace = true

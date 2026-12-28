@@ -1,0 +1,14 @@
+[package]
+name = "photo-domain"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+serde.workspace = true
+chrono.workspace = true
+# 可选：specta::Type 派生（原 Tauri 版导出 TS 绑定用；Tauri 版已删除，暂无消费方）
+specta = { workspace = true, optional = true, features = ["chrono"] }
+
+[dev-dependencies]
+# SortBy serde roundtrip 测试
+serde_json.workspace = true

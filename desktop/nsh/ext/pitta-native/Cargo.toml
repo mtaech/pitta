@@ -1,0 +1,44 @@
+[package]
+name = "pitta-native"
+version = "0.3.6"
+edition = "2024"
+publish = false
+
+# 独立工作区：nsh 0.11.0 要求 nshm 原生扩展 crate 为独立工作区，按 nsh.json 的 dependencies.path 单独构建；
+# desktop 工作区的 crate 统一经正向 path 依赖引入。
+[workspace]
+
+[dependencies]
+nsh-core = "0.11.1"
+nsh-base = { version = "0.11.1", default-features = false }
+nsh-gpu = "0.11.1"
+pitta-state = { path = "../../../crates/pitta-state" }
+pitta-tasks = { path = "../../../crates/pitta-tasks" }
+photo-domain = { path = "../../../crates/photo-domain" }
+photo-config = { path = "../../../crates/photo-config" }
+photo-engine = { path = "../../../crates/photo-engine" }
+photo-plugin = { path = "../../../crates/photo-plugin" }
+pitta-builtin-backends = { path = "../../../crates/pitta-builtin-backends" }
+photo-recognize = { path = "../../../crates/photo-recognize" }
+pitta-model = { path = "../../../crates/pitta-model" }
+pitta-gpu = { path = "../../../crates/pitta-gpu" }
+pitta-imaging = { path = "../../../crates/pitta-imaging" }
+pitta-theme = { path = "../../../crates/pitta-theme" }
+serde_json = "1"
+chrono = "0.4"
+dirs = "7"
+ureq = "3"
+parking_lot = "0.13"
+base64 = "0.22"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp", "bmp", "gif"] }
+arboard = { version = "3", features = ["wayland-data-control"] }
+
+[target.'cfg(windows)'.dependencies]
+clipboard-win = { version = "5", features = ["std"] }
+
+[target.'cfg(all(unix, not(any(target_os = "macos", target_os = "android", target_os = "emscripten"))))'.dependencies]
+wl-clipboard-rs = "0.9"
+x11rb = "0.13"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp", "bmp", "gif"] }
