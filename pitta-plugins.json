@@ -1,0 +1,21 @@
+[
+  "external-plugins/pitta.bundled.archive-ingest",
+  "external-plugins/pitta.bundled.bird-pose-tagger",
+  "external-plugins/pitta.bundled.birding-atlas",
+  "external-plugins/pitta.bundled.birding-records",
+  "external-plugins/pitta.bundled.birdreport-sync",
+  "external-plugins/pitta.bundled.duplicates",
+  "external-plugins/pitta.bundled.ebird-sync",
+  "external-plugins/pitta.bundled.export-studio",
+  "external-plugins/pitta.bundled.footprint-map",
+  "external-plugins/pitta.bundled.multimodal-media",
+  "external-plugins/pitta.bundled.nest-sync",
+  "external-plugins/pitta.bundled.smart-cull",
+  "external-plugins/pitta.bundled.xmp-interop",
+  "external-plugins/pitta.classifier.bioclip25",
+  "external-plugins/pitta.classifier.birdtrace",
+  "external-plugins/pitta.detector.bird",
+  "external-plugins/pitta.detector.general",
+  "external-plugins/pitta.enhance.scunet-psnr",
+  "external-plugins/pitta.recognition.workbench"
+]
