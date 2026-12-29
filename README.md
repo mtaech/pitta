@@ -6,11 +6,11 @@
 
 | 目录 | 说明 |
 | --- | --- |
-| desktop/ | **Pitta** 桌面端（Rust），见 [desktop/README.md](desktop/README.md) |
-| xternal-plugins/ | 外部插件源码与示例 |
-| models/ | 推理模型清单与校验元数据（不含权重文件），见 [models/README.md](models/README.md) |
+| `desktop/` | **Pitta** 桌面端（Rust），见 [desktop/README.md](desktop/README.md) |
+| `external-plugins/` | 外部插件源码与示例 |
+| `models/` | 推理模型清单与校验元数据（不含权重文件），见 [models/README.md](models/README.md) |
 | `data/` | 鸟种名录、保护级别与物种简介等编译期公开数据 |
-| ndroid/ | **Pica** Android 客户端（Kotlin + Jetpack Compose） |
+| `android/` | **Pica** Android 客户端（Kotlin + Jetpack Compose） |
 
 ## 许可与说明
 
